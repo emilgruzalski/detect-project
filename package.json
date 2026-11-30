@@ -33,11 +33,11 @@
     "@rollup/plugin-commonjs": "^29.0.3",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-sucrase": "^5.1.0",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "rimraf": "^6.1.4",
-    "rollup": "^4.68.3",
+    "rollup": "^4.68.8",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "license": "Apache-2.0"
 }
