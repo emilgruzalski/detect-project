@@ -1,0 +1,38 @@
+name: Feature request
+description: A new ecosystem, package manager, version source, input or output.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion! Please search the [existing issues](https://github.com/emilgruzalski/detect-project/issues) first — someone may have asked already.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do in your workflow, and what makes it hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How you would like it to work — which files to read, in what order, and which outputs to set.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Documentation of the tool or `setup-*` action that reads these files, and example repositories using the layout.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds or other approaches you have tried or thought about.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on this and open a pull request.

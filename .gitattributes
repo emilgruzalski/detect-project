@@ -1,0 +1,2 @@
+# Committed build output: collapsed in pull request diffs and excluded from language statistics.
+dist/** linguist-generated=true

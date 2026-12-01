@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/emilgruzalski/detect-project/security/advisories/new
+    about: Please report security vulnerabilities privately, not as public issues.
+  - name: Troubleshooting
+    url: https://github.com/emilgruzalski/detect-project/blob/main/docs/troubleshooting.md
+    about: See where every value came from with step debug logging.
+  - name: GitHub Actions community
+    url: https://github.com/orgs/community/discussions/categories/actions
+    about: Questions about GitHub Actions itself or GitHub-hosted runners.
