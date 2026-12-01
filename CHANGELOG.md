@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- README follows the layout shared with [acme-az-aca](https://github.com/emilgruzalski/acme-az-aca): CI, corpus, release, Marketplace and license badges; the runtime note becomes a Requirements section (with the checkout and tag requirements); new Troubleshooting, Security, Support and License sections at the end. The Marketplace listing picks this up with the next release.
 - [CONTRIBUTING.md](CONTRIBUTING.md): ways to contribute, design guidelines for detectors, the pull request process with Conventional Commits, dependency updates and licensing of contributions.
 
 ## [1.4.2] - 2026-11-21

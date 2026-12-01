@@ -1,5 +1,11 @@
 # Detect Project
 
+[![CI](https://github.com/emilgruzalski/detect-project/actions/workflows/ci.yml/badge.svg)](https://github.com/emilgruzalski/detect-project/actions/workflows/ci.yml)
+[![Corpus](https://github.com/emilgruzalski/detect-project/actions/workflows/corpus.yml/badge.svg)](https://github.com/emilgruzalski/detect-project/actions/workflows/corpus.yml)
+[![Release](https://img.shields.io/github/v/release/emilgruzalski/detect-project)](https://github.com/emilgruzalski/detect-project/releases/latest)
+[![GitHub Marketplace](https://img.shields.io/badge/marketplace-detect--project-blue?logo=github)](https://github.com/marketplace/actions/detect-project)
+[![License](https://img.shields.io/github/license/emilgruzalski/detect-project)](https://github.com/emilgruzalski/detect-project/blob/main/LICENSE)
+
 A GitHub Action that looks at a directory and tells your workflow **what the project is**: its language, application version, package manager, runtime version and the command that installs its dependencies — for **Node.js, Python, Go, Rust, Dart/Flutter, Ruby, PHP, .NET and Java/JVM** (Maven, Gradle).
 
 Use it to pick the right `setup-*` action in a reusable workflow, tag images with the app version, run the right install command without hard-coding it per repository, or fan out a matrix over every project in a monorepo.
@@ -8,7 +14,11 @@ Use it to pick the right `setup-*` action in a reusable workflow, tag images wit
 - **Monorepo-aware** — workspace members (pnpm, npm/Yarn/Bun, uv, cargo, pub, Maven, Gradle) inherit the root's lockfile, package manager and settings; `discover` lists every project for a matrix.
 - **Setup-ready outputs** — `language-version-file` plugs straight into `node-version-file`, `python-version-file`, `go-version-file`, `java-version-file`, …
 
-Runs on the `node24` action runtime (default on GitHub-hosted runners; self-hosted runners need v2.327.1+).
+## Requirements
+
+- The `node24` action runtime — the default on GitHub-hosted runners; self-hosted runners need v2.327.1 or later.
+- The repository checked out (for example with `actions/checkout`) before the step — the action reads files, it does not fetch them.
+- For the [git-tag version fallback](#versions): tags in the checkout (`fetch-depth: 0` or `fetch-tags: true`).
 
 ## Quick start
 
@@ -382,3 +392,41 @@ The `__version__` scan only reads the project's own package — the module named
 | Install command | `./mvnw -B dependency:go-offline` (or `mvn`) for single-module builds | none |
 
 </details>
+
+## Troubleshooting
+
+**Where did a value come from?**
+Every `*-source` output names the file — and field — a value was read from. With step debug logging enabled, the log also lists the sources that were tried before it; see [docs/troubleshooting.md](https://github.com/emilgruzalski/detect-project/blob/main/docs/troubleshooting.md).
+
+**`version` is empty**
+Nothing in the project declares one. Go, Rust, PHP, .NET, Java and SCM-versioned Python projects fall back to the latest release-shaped git tag: check out with `fetch-depth: 0` (or `fetch-tags: true`), and set `tag-pattern` for schemes such as `release-*` or `api@v*`. See [Versions](#versions).
+
+**The wrong language is primary**
+A directory with several manifests follows the default order (see [Mixed repositories](#mixed-repositories)). Set `language-priority` to prefer a language, or `language` to consider only one.
+
+**`language-version-file` is empty**
+It is only set when the setup action reads the same value from that file (see [Set up the toolchain](#set-up-the-toolchain)); fall back to `language-version` or a default.
+
+**The step fails**
+`working-directory` must exist; with `fail-on-unknown: true` the step also fails when no project is found.
+
+Still stuck? See [Support](#support).
+
+## Security
+
+- The action only reads files and runs `git describe`; it never executes the project's build scripts or installs anything.
+- Outputs come from files in the repository: pass them to `run:` through `env:`, as in [Install dependencies](#install-dependencies), rather than as `${{ }}` inside the script.
+- `install-command` runs the project's package manager — do not run it on untrusted code in `pull_request_target` workflows that have access to secrets.
+- For the strongest supply-chain guarantees, pin the action to a full commit SHA and let Dependabot update it.
+
+To report a vulnerability, follow [SECURITY.md](https://github.com/emilgruzalski/detect-project/blob/main/SECURITY.md) — please do not open a public issue.
+
+## Support
+
+- **Questions and bugs** — [GitHub Issues](https://github.com/emilgruzalski/detect-project/issues); see [SUPPORT.md](https://github.com/emilgruzalski/detect-project/blob/main/SUPPORT.md) for what to include.
+- **Changes between versions** — [CHANGELOG.md](https://github.com/emilgruzalski/detect-project/blob/main/CHANGELOG.md).
+- **Contributing** — contributions are welcome; [CONTRIBUTING.md](https://github.com/emilgruzalski/detect-project/blob/main/CONTRIBUTING.md) covers the development setup, the tests and the pull request process. This project follows a [Code of Conduct](https://github.com/emilgruzalski/detect-project/blob/main/CODE_OF_CONDUCT.md).
+
+## License
+
+Apache License 2.0 — see [LICENSE](https://github.com/emilgruzalski/detect-project/blob/main/LICENSE).
