@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Community health files: [SECURITY.md](SECURITY.md) (private vulnerability reporting, supported versions, safe use of outputs), [SUPPORT.md](SUPPORT.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) (Contributor Covenant 2.1), issue forms for bug reports and feature requests, and a pull request template.
+- `.gitattributes` marks `dist/` as generated, so pull request diffs collapse the bundle and it does not count towards the repository's language statistics.
+
+### Changed
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): ways to contribute, design guidelines for detectors, the pull request process with Conventional Commits, dependency updates and licensing of contributions.
+
 ## [1.4.2] - 2026-11-21
 
 ### Changed

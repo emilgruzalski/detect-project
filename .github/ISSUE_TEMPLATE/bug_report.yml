@@ -1,0 +1,80 @@
+name: Bug report
+description: A wrong, missing or unexpected detection result, or the step fails.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please check [docs/troubleshooting.md](https://github.com/emilgruzalski/detect-project/blob/main/docs/troubleshooting.md) and the [existing issues](https://github.com/emilgruzalski/detect-project/issues) first.
+
+        **Security vulnerabilities must not be reported here** — see [SECURITY.md](https://github.com/emilgruzalski/detect-project/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Action version
+      description: The ref in `uses:` (tag or SHA). With `@v1`, the commit it resolved to is shown under *Set up job* ("Download action repository …").
+      placeholder: v1.4.2
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Ecosystem
+      multiple: true
+      options:
+        - Node.js
+        - Python
+        - Go
+        - Rust
+        - Dart / Flutter
+        - Ruby
+        - PHP
+        - .NET
+        - Java / JVM (Maven, Gradle)
+        - Not detected at all
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Reproduction repository
+      description: A public repository (and commit) that reproduces the problem — the single most useful thing you can share.
+      placeholder: https://github.com/owner/repo/tree/<sha>/apps/api
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow step
+      description: The step that uses the action, with its inputs.
+      render: yaml
+      placeholder: |
+        - id: project
+          uses: emilgruzalski/detect-project@v1
+          with:
+            working-directory: apps/api
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual outputs
+      description: The outputs you got (the job summary lists them), or the error.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected outputs
+      description: What you expected instead, and which file declares it.
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: Relevant files
+      description: If there is no public reproduction, the directory layout and the relevant manifest, lockfile or version files (trimmed).
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debug log
+      description: The step log with [step debug logging](https://docs.github.com/actions/monitoring-and-troubleshooting-workflows/troubleshooting-workflows/enabling-debug-logging) enabled — it shows which sources were tried for every value.
+      render: text
